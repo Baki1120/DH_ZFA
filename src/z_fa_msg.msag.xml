@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>Z_FA_MSG</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message Class for FA Code Conversion</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_FA_MSG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>UH Code is a required field. Otherwise, enable the RCUH Project checkbox.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_FA_MSG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>UH Name is a required field. Otherwise, enable the RCUH Project checkbox.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_FA_MSG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>UH Code &amp;1 already exists.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_FA_MSG</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>RCUH Code &amp;1 already exists.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_FA_MSG</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>FA code &amp;1 is not valid.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

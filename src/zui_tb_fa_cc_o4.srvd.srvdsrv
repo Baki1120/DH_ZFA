@@ -1,0 +1,14 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TB_FA_CC'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TB_FA_CC'
+  }
+}
+define service ZUI_TB_FA_CC_O4
+  provider contracts odata_v4_ui {
+  expose ZC_TB_FA_CC  as CodeConversion;
+  expose ZC_FA_CC_LOG as ChangeDocs;
+  expose ZI_USR_PI_VH as UserInformation;
+}

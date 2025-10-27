@@ -1,0 +1,221 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Code Conversion',
+    typeNamePlural: 'Code Conversion',
+    title: {
+        type: #STANDARD,
+        label: 'Code Conversion',
+        value: 'Uuid'
+    },
+    description: {
+        type: #STANDARD,
+        label: 'Code Conversion',
+        value: 'Uuid'
+    }
+}
+annotate view ZC_TB_FA_CC with
+{
+  @EndUserText.label: 'Uuid'
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  },
+  {
+  id: 'idChangeDocs',
+  type: #LINEITEM_REFERENCE,
+  label: 'Change Documents',
+  position: 20 ,
+  targetElement: '_ChangeDocs'
+  }  ]
+
+  @UI.identification: [ {
+    position: 10 ,
+    label: 'UUID'
+  } ]
+  //  @UI.lineItem: [ {
+  //    position: 10 ,
+  //    label: 'View Log',
+  //    type: #FOR_INTENT_BASED_NAVIGATION,
+  //    semanticObject: 'ZDATALOG',
+  //    semanticObjectAction: 'display'
+  //  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  @UI.hidden: true
+  Uuid;
+
+  @EndUserText.label: 'UH FO Code'
+  @UI.identification: [ {
+    position: 20
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  @UI.lineItem: [ {
+    position: 20,
+    label: 'Upload Excel',
+    type: #FOR_INTENT_BASED_NAVIGATION,
+    semanticObject: 'ZFACODEUPLOAD',
+    semanticObjectAction: 'display'
+  } ]
+  UhFoCode;
+
+  @EndUserText.label: 'UH FO Code Description'
+  @UI.identification: [ {
+    position: 30
+  } ]
+  @UI.lineItem: [ {
+    position: 30
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  UhFoName;
+
+  @EndUserText.label: 'RCUH FO Code'
+  @UI.identification: [ {
+    position: 40
+  } ]
+  @UI.lineItem: [ {
+    position: 40
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  RcuhFoCode;
+
+  @EndUserText.label: 'RCUH FO Name'
+  @UI.identification: [ {
+    position: 50
+  } ]
+  @UI.lineItem: [ {
+    position: 50
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  RcuhFoName;
+
+  @EndUserText.label: 'RCUH Discipline Code'
+  @UI.identification: [ {
+    position: 60
+  } ]
+  @UI.lineItem: [ {
+    position: 60
+  } ]
+
+  RcuhDisciplineCode;
+
+  @EndUserText.label: 'Notes'
+  @UI.identification: [ {
+    position: 70
+  } ]
+  @UI.lineItem: [ {
+    position: 70
+  } ]
+  @UI.multiLineText: true
+  Notes;
+
+  @UI.identification: [ {
+    position: 80 ,
+    label: 'Created By'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 ,
+    label: 'Created By'
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  @EndUserText.label: 'Created By'
+  @Consumption.semanticObject: 'BusinessUserBasic'
+  CreatedBy;
+  //CreatedByUser;
+
+  @UI.identification: [ {
+    position: 90 ,
+    label: 'Created On'
+  } ]
+  @UI.lineItem: [ {
+    position: 90 ,
+    label: 'Created On'
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  CreatedAt;
+
+  @UI.identification: [ {
+    position: 100 ,
+    label: 'Changed By'
+  } ]
+  @UI.lineItem: [ {
+    position: 100 ,
+    label: 'Changed By'
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  @UI.hidden: true
+  LocalLastChangedBy;
+
+  @UI.identification: [ {
+    position: 110 ,
+    label: 'Changed On'
+  } ]
+  @UI.lineItem: [ {
+    position: 110 ,
+    label: 'Changed On'
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.identification: [ {
+    position: 120 ,
+    label: 'Changed On'
+  } ]
+  @UI.lineItem: [ {
+    position: 120 ,
+    label: 'Changed On'
+  } ]
+  @UI.selectionField: [ {
+    position: 120
+  } ]
+  @UI.hidden: true
+  LastChangedAt;
+
+  @EndUserText.label: 'RCUH Project'
+  @UI.identification: [ {
+    position: 130
+  } ]
+  @UI.lineItem: [ {
+    position: 130
+  } ]
+  RcuhProject;
+
+  @EndUserText.label: 'Active'
+  @UI.identification: [ {
+    position: 140
+  } ]
+  @UI.lineItem: [ {
+    position: 140, label: 'Active'
+  } ]
+  Active;
+
+  @EndUserText.label: 'Uuid Api'
+  @UI.identification: [ {
+    position: 150
+  } ]
+  @UI.lineItem: [ {
+    position: 150, label: 'Uuid Api'
+  } ]
+  @UI.hidden: true
+  UuidApi;
+}

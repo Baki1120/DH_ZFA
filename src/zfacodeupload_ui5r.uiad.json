@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "RCUH FA Code Conversion Upload",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "RCUH FA Code Conversion Upload"
+  },
+  "ui5AppDetails": {
+    "appId": "facodeuploading"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_6A8A8F5668DAD93C0F1410ED55053D260FD4479D_TM",
+    "semanticObject": "zfacodeupload",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_6A8A8F5668DAD93C0F1410ED55053D260FD4479D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "RCUH FA Code Conversion Upload",
+        "subtitle": "Upload Excel File"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Code Conversion Log",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Code Conversion Log"
+  },
+  "ui5AppDetails": {
+    "appId": "facodeconversionlog"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_07F26DA76CE75CD84DA52BF9609523976BE7BD52_TM",
+    "semanticObject": "ZDATALOG",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_07F26DA76CE75CD84DA52BF9609523976BE7BD52_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Code Conversion Log",
+        "subtitle": "Data Log"
+      }
+    }
+  ]
+}

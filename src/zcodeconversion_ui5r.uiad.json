@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "RCUH FA Code Conversion",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "RCUH FA Code Conversion"
+  },
+  "ui5AppDetails": {
+    "appId": "facodeconversion"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_DFB0603714424D8071FC691738C42A39D24F172C_TM",
+    "semanticObject": "zcodeconversion",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_DFB0603714424D8071FC691738C42A39D24F172C_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "RCUH FA Code Conversion",
+        "subtitle": "View and manage FA Code Conversion records"
+      }
+    }
+  ]
+}

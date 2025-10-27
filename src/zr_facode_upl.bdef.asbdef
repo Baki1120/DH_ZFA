@@ -1,0 +1,158 @@
+managed implementation in class zcl_r_facode_upl unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_FACODE_UPL alias File
+persistent table ztb_facode_upl
+draft table ztb_facode_upld
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+early numbering
+{
+  field ( readonly )
+  UUID,
+  EndUser,
+  ZCount,
+  Status,
+  CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  association _dataFile { create; with draft; }
+  association _previewData { create; with draft; }
+
+  determination getExcelData on save { field Filename; }
+  determination setStatusToOpen on modify { create; }
+  validation validateConnection on save { field Filename; }
+
+  determine action trigger_my_logic
+  {
+    validation validateConnection;
+    determination getExcelData;
+  }
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateConnection;
+  }
+
+
+  mapping for ztb_facode_upl corresponding
+    {
+      UUID               = uuid;
+      EndUser            = end_user;
+      ZCount             = cnt;
+      Status             = status;
+      Attachment         = attachment;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZI_DATA_FACODE alias dataFile
+implementation in class ZCL_DATA_FACODE unique
+persistent table ztb_fa_cc
+draft table ztb_fa_cccd
+lock dependent by _File
+authorization dependent by _File
+etag master LocalLastChangedAt
+with additional save
+{
+
+  association _File { with draft; }
+  field ( readonly ) EndUser, Cnt, UuidUpl,
+  CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+  field ( numbering : managed, readonly ) Uuid;
+  validation checkData on save { create; field UhFoCode, RcuhProj, UhFoName; }
+
+  update;
+  delete;
+
+  mapping for ztb_fa_cc corresponding
+    {
+      Uuid               = uuid;
+      UhFoCode           = uh_fo_code;
+      UhFoName           = uh_fo_name;
+      RcuhFoCode         = rcuh_fo_code;
+      RcuhFoName         = rcuh_fo_name;
+      Notes              = notes;
+      active             = Active;
+      RcuhDisciplineCode = rcuh_discipline_code;
+      RcuhProj           = rcuh_proj;
+      EndUser            = end_user;
+      Filename           = filename;
+      Cnt                = cnt;
+      UuidApi            = uuid_api;
+      UuidUpl            = uuid_upl;
+      Zindex             = zindex;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for ZI_VIEW_FACODE alias previewData
+implementation in class ZCL_VIEW_FACODE unique
+persistent table ztb_view_facode
+draft table ztb_view_facoded
+etag master LocalLastChangedAt
+lock dependent by _File
+authorization dependent by _File
+
+{
+  association _File { with draft; }
+  field ( readonly ) UploadUuid, EndUser, Cnt, UhFoCode, CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( numbering : managed, readonly ) ViewUuid;
+
+  update;
+  delete;
+
+  mapping for ztb_view_facode corresponding
+    {
+      ViewUuid           = view_uuid;
+      UploadUuid         = upload_uuid;
+      EndUser            = end_user;
+      Cnt                = cnt;
+      UhFoCode           = uh_fo_code;
+      UhFoName           = uh_fo_name;
+      RcuhFoCode         = rcuh_fo_code;
+      RcuhFoName         = rcuh_fo_name;
+      RcuhDisciplineCode = rcuh_discipline_code;
+      RcuhProj           = rcuh_proj;
+      Notes              = notes;
+      Active             = active;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

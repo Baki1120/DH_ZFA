@@ -1,0 +1,71 @@
+managed implementation in class ZBP_R_TB_FA_CC unique;
+strict ( 2 );
+with draft;
+define behavior for ZR_TB_FA_CC alias CodeConversion
+persistent table ztb_fa_cc
+draft table ztb_fa_cc_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+with additional save
+
+{
+  field ( readonly )
+  Uuid,
+  CreatedBy,
+  CreatedByUser,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( numbering : managed )
+  Uuid;
+
+  field ( mandatory )
+  RcuhFoCode, RcuhFoName;
+
+  field ( features : instance ) UhFoCode, UhFoName,
+  RcuhFoCode, RcuhFoName, RcuhDisciplineCode, Notes;
+
+  side effects { field Active affects $self; }
+
+  validation validateUhFoCode on save { create; field RcuhFoCode, UhFoCode; }
+  validation validateUhFoName on save { create; field UhFoName; }
+  validation validateConnection on save { create; update; }
+  determination setActive on modify { create; }
+
+  create;
+  update;
+  delete ( features : instance );
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateUhFoCode;
+    validation validateUhFoName;
+    validation validateConnection;
+  }
+
+  mapping for ztb_fa_cc corresponding
+    {
+      Uuid               = uuid;
+      UhFoCode           = uh_fo_code;
+      UhFoName           = uh_fo_name;
+      RcuhFoCode         = rcuh_fo_code;
+      RcuhFoName         = rcuh_fo_name;
+      RcuhDisciplineCode = rcuh_discipline_code;
+      Notes              = notes;
+      RcuhProject        = rcuh_proj;
+      Active             = active;
+      UuidApi            = uuid_api;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

@@ -1,0 +1,14 @@
+unmanaged implementation in class zcl_i_get_fa_data unique;
+strict ( 2 ); //Uncomment this line in order to enable strict mode 2. The strict mode has two variants (strict(1), strict(2)) and is prerequisite to be future proof regarding syntax and to be able to release your BO.
+define behavior for ZI_GET_FA_DATA alias FiscalAdmin
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global, precheck );
+  update ( precheck );
+  delete;
+  field ( readonly ) RcuhFoCode;
+
+}

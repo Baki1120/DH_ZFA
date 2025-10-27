@@ -1,0 +1,26 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_FACODE_UPL alias File
+{
+  use create;
+  use update;
+  use delete;
+
+  use action trigger_my_logic;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _dataFile { create; with draft; }
+}
+
+define behavior for ZC_DATA_FACODE alias dataFile
+use etag
+{
+  use association _File { with draft; }
+}

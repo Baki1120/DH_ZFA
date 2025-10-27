@@ -1,0 +1,8 @@
+@EndUserText.label: 'Upload FA Code'
+@ObjectModel.leadingEntity.name: 'ZC_FACODE_UPL'
+define service ZC_FACODE_UPL
+  provider contracts odata_v4_ui {
+  expose ZC_FACODE_UPL  as File;
+  expose ZC_DATA_FACODE as dataFile;
+  expose ZC_VIEW_FACODE as previewData;
+}

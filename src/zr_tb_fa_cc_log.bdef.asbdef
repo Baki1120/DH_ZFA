@@ -1,0 +1,49 @@
+managed implementation in class ZBP_R_TB_FA_CC_LOG unique;
+strict ( 2 );
+with draft;
+define behavior for ZR_TB_FA_CC_LOG alias CodeConversionLog
+persistent table ztb_fa_cc_log
+draft table ztb_fa_cc_logd
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+
+{
+  field ( readonly )
+  Uuid,
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( numbering : managed )
+  Uuid;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ztb_fa_cc_log
+    {
+      Uuid               = uuid;
+      Type               = type;
+      UhFoCode           = uh_fo_code;
+      UhFoName           = uh_fo_name;
+      RcuhFoCode         = rcuh_fo_code;
+      RcuhFoName         = rcuh_fo_name;
+      RcuhDisciplineCode = rcuh_discipline_code;
+      Notes              = notes;
+      RcuhProject        = rcuh_proj;
+      Active             = Active;
+      Status             = status;
+      Message            = message;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

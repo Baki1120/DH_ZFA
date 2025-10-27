@@ -1,0 +1,219 @@
+@Metadata.layer: #CORE
+//@UI.headerInfo.title.type: #STANDARD
+//@UI.headerInfo.title.value: 'Uuid'
+//@UI.headerInfo.description.type: #STANDARD
+//@UI.headerInfo.description.value: 'Uuid'
+
+@UI.headerInfo: {
+    typeName: 'View Log',
+    typeNamePlural: 'Log Data',
+    title: {
+        type: #STANDARD,
+        label: 'View Log',
+        value: 'Uuid'
+    },
+    description: {
+        type: #STANDARD,
+        label: 'Log Detail',
+        value: 'Uuid'
+    }
+}
+
+annotate view ZC_TB_FA_CC_LOG with
+{
+  @EndUserText.label: 'Uuid'
+  @UI.facet: [ {
+    label: 'Detail Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 10 ,
+    label: 'UUID'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 ,
+    label: 'Code Conversion',
+    type: #FOR_INTENT_BASED_NAVIGATION,
+    semanticObject: 'zcodeconversion',
+    semanticObjectAction: 'display'
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  @UI.hidden: true
+  Uuid;
+
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'Log type'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 ,
+    label: 'Log type'
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  @UI.textArrangement: #TEXT_FIRST
+  Type;
+
+  @EndUserText.label: 'UhFoCode'
+  @UI.identification: [ {
+    position: 30
+  } ]
+  @UI.lineItem: [ {
+    position: 30
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  UhFoCode;
+
+  @EndUserText.label: 'UhFoName'
+  @UI.identification: [ {
+    position: 40
+  } ]
+  @UI.lineItem: [ {
+    position: 40
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  UhFoName;
+
+  @EndUserText.label: 'RcuhFoCode'
+  @UI.identification: [ {
+    position: 50
+  } ]
+  @UI.lineItem: [ {
+    position: 50
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  RcuhFoCode;
+
+  @EndUserText.label: 'RcuhFoName'
+  @UI.identification: [ {
+    position: 60
+  } ]
+  @UI.lineItem: [ {
+    position: 60
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  RcuhFoName;
+
+  @EndUserText.label: 'RcuhDisciplineCode'
+  @UI.identification: [ {
+    position: 70
+  } ]
+  @UI.lineItem: [ {
+    position: 70
+  } ]
+  RcuhDisciplineCode;
+
+  @EndUserText.label: 'Notes'
+  @UI.identification: [ {
+    position: 80
+  } ]
+  @UI.lineItem: [ {
+    position: 80
+  } ]
+  Notes;
+
+  @EndUserText.label: 'RCUH Project'
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  RcuhProject;
+
+  @EndUserText.label: 'Active'
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100, label: 'Active'
+  } ]
+  Active;
+
+  @UI.identification: [ {
+    position: 110 ,
+    label: 'Status',
+    criticality: 'Criticality'
+  } ]
+  @UI.lineItem: [ {
+    position: 110 ,
+    label: 'Status',
+    criticality: 'Criticality'
+  } ]
+  @UI.textArrangement: #TEXT_FIRST
+  Status;
+
+  @UI.lineItem: [ {
+    position: 120 ,
+    label: 'Message'
+  } ]
+  @UI.identification: [ {
+    position: 120 ,
+    label: 'Message'
+  } ]
+  Message;
+
+  @UI.identification: [ {
+    position: 130 ,
+    label: 'Created By'
+  } ]
+  @UI.lineItem: [ {
+    position: 130 ,
+    label: 'Created By'
+  } ]
+  CreatedBy;
+
+  @UI.identification: [ {
+    position: 140 ,
+    label: 'Created On'
+  } ]
+  @UI.lineItem: [ {
+    position: 140 ,
+    label: 'Created On'
+  } ]
+  CreatedAt;
+
+  @UI.identification: [ {
+    position: 150 ,
+    label: 'Changed By'
+  } ]
+  @UI.lineItem: [ {
+    position: 150 ,
+    label: 'Changed By'
+  } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ {
+    position: 160 ,
+    label: 'Changed On'
+  } ]
+  @UI.lineItem: [ {
+    position: 160 ,
+    label: 'Changed On'
+  } ]
+  LocalLastChangedAt;
+
+  @UI.identification: [ {
+    position: 170 ,
+    label: 'Changed On'
+  } ]
+  @UI.lineItem: [ {
+    position: 170 ,
+    label: 'Changed On'
+  } ]
+  LastChangedAt;
+}

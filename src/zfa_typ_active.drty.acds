@@ -1,0 +1,3 @@
+@EndUserText.label: 'Active'
+@AbapCatalog.typeSpec.changeDocumentRelevant: true
+define type ZFA_TYP_ACTIVE: abap_boolean ;

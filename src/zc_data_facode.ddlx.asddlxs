@@ -1,0 +1,107 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Data file',
+    typeNamePlural: 'Data file'
+  }
+}
+annotate entity ZC_DATA_FACODE with
+{
+
+  @UI.facet: [ {
+    id: 'idIdentification',
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'dataFile',
+    position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 10
+  } ]
+  UhFoCode;
+  @UI.lineItem: [ {
+  position: 20 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 20
+  } ]
+  UhFoName;
+  @UI.lineItem: [ {
+  position: 30 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 30
+  } ]
+  RcuhFoCode;
+  @UI.lineItem: [ {
+  position: 40 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 40
+  } ]
+  RcuhFoName;
+  @UI.lineItem: [ {
+  position: 50 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 50
+  } ]
+  RcuhDisciplineCode;
+  @UI.lineItem: [ {
+  position: 60 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 60
+  } ]
+  Notes;
+  @UI.lineItem: [ {
+  position: 110 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 110
+  } ]
+  RcuhProj;
+  @UI.lineItem: [ {
+  position: 100 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 100
+  } ]
+  Active;
+  @UI.lineItem: [ {
+  position: 70 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 70
+  } ]
+  @UI.textArrangement: #TEXT_ONLY
+  EndUser;
+  @UI.lineItem: [ {
+  position: 80 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 80
+  } ]
+  Filename;
+  @UI.lineItem: [ {
+  position: 90 ,
+  importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 90
+  } ]
+  Cnt;
+
+}
